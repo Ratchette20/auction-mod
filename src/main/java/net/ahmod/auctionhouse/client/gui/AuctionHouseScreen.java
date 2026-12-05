@@ -24,16 +24,16 @@ import java.util.stream.Collectors;
 
 public class AuctionHouseScreen extends Screen {
 
-    private static final int BG = Theme.background();
-    private static final int PANEL = Theme.panel();
-    private static final int PANEL_LIGHT = Theme.panelLight();
-    private static final int BORDER = Theme.border();
-    private static final int RED = Theme.accent();
-    private static final int RED_BRIGHT = Theme.accentBright();
-    private static final int GREEN = Theme.positive();
-    private static final int TEXT = Theme.text();
-    private static final int TEXT_DIM = Theme.textDim();
-    private static final int TEXT_MUTED = Theme.textMuted();
+    private final int BG = Theme.background();
+    private final int PANEL = Theme.panel();
+    private final int PANEL_LIGHT = Theme.panelLight();
+    private final int BORDER = Theme.border();
+    private final int RED = Theme.accent();
+    private final int RED_BRIGHT = Theme.accentBright();
+    private final int GREEN = Theme.positive();
+    private final int TEXT = Theme.text();
+    private final int TEXT_DIM = Theme.textDim();
+    private final int TEXT_MUTED = Theme.textMuted();
 
     private enum Tab { BROWSE, SELL, MY_LISTINGS }
 
@@ -205,7 +205,7 @@ public class AuctionHouseScreen extends Screen {
         g.fill(0, 0, this.width, this.height, 0xAA000000);
         hoveredTooltipStack = ItemStack.EMPTY;
 
-        g.fill(panelX, panelY, panelX + panelW, panelY + panelH, BG);
+        Theme.drawPanelBackground(g, panelX, panelY, panelW, panelH, BG);
         drawBorder(g, panelX, panelY, panelW, panelH, BORDER);
 
         renderHeader(g);

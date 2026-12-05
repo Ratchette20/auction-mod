@@ -20,16 +20,16 @@ import java.util.*;
 
 public class ShopScreen extends Screen {
 
-    private static final int BG = 0xFF141414;
-    private static final int PANEL = 0xFF1c1c1c;
-    private static final int PANEL_LIGHT = 0xFF232323;
-    private static final int BORDER = 0xFF2c2c2c;
-    private static final int RED = 0xFFb02324;
-    private static final int RED_BRIGHT = 0xFFe0342f;
-    private static final int GREEN = 0xFF52c76b;
-    private static final int TEXT = 0xFFe6e6e6;
-    private static final int TEXT_DIM = 0xFF9a9a9a;
-    private static final int TEXT_MUTED = 0xFF6e6e6e;
+    private final int BG = Theme.background();
+    private final int PANEL = Theme.panel();
+    private final int PANEL_LIGHT = Theme.panelLight();
+    private final int BORDER = Theme.border();
+    private final int RED = Theme.accent();
+    private final int RED_BRIGHT = Theme.accentBright();
+    private final int GREEN = Theme.positive();
+    private final int TEXT = Theme.text();
+    private final int TEXT_DIM = Theme.textDim();
+    private final int TEXT_MUTED = Theme.textMuted();
 
     private static final int MIN_W = 760, MAX_W = 1180, MIN_H = 480, MAX_H = 760;
     private static final int HEADER_H = 70;
@@ -117,7 +117,7 @@ public class ShopScreen extends Screen {
         g.fill(0, 0, this.width, this.height, 0xAA000000);
         hoveredTooltipStack = ItemStack.EMPTY;
 
-        g.fill(panelX, panelY, panelX + panelW, panelY + panelH, BG);
+        Theme.drawPanelBackground(g, panelX, panelY, panelW, panelH, BG);
         drawBorder(g, panelX, panelY, panelW, panelH, BORDER);
 
         renderHeader(g);

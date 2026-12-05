@@ -16,6 +16,18 @@ Mod d'économie pour Forge 1.20.1 (47.2.20), Java 17, modid `auctionhouse`.
 - `/ah admin job ...` : `list`, `create`, `delete`, `rename`, `maxlevel`, `xpformula`, `maxjobs`,
   `source add|remove|list`, `reward add money|item|command`, `reward clear|list`, `player setlevel|addxp|reset`
 
+## Styles d'interface importables
+Chaque joueur peut importer son propre style, appliqué à TOUTES les interfaces (/ah, /shop, /trade, /jobs, gestion admin).
+Dossier : `config/auctionhouse/themes/` (créé au premier lancement).
+- `<nom>/theme.json` : couleurs (`background`, `panel`, `panelLight`, `border`, `itemBorder`, `itemBorderSelected`, `offerBorder`, `offerBorderReady`, `accent`, `accentBright`, `positive`, `text`, `textDim`, `textMuted`), format `#RRGGBB` ou `#AARRGGBB`. Toutes optionnelles.
+- `<nom>/background.png` : image de fond des fenêtres (optionnel, max 4096x4096, 4 Mo).
+- `<nom>/head.png` : tête par défaut (optionnel).
+- Un fichier `<nom>.zip` contenant ces fichiers est extrait automatiquement.
+
+Commandes (côté client) : `/ahtheme list`, `/ahtheme use <nom>`, `/ahtheme reload`, `/ahtheme reset`,
+`/ahtheme export <nom>` (crée un modèle à modifier), `/ahtheme folder` (ouvre le dossier).
+Priorité : style importé > `config/auctionhouse-theme.toml` > défaut. Rouvrez l'interface après un changement.
+
 ## Compiler
 Java 17 requis (`org.gradle.java.home` dans votre `gradle.properties` local si besoin).
 ```

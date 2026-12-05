@@ -1,6 +1,7 @@
 package net.ahmod.auctionhouse.client.gui;
 
 import net.ahmod.auctionhouse.client.ClientJobData;
+import net.ahmod.auctionhouse.client.Theme;
 import net.ahmod.auctionhouse.job.JobActionPacket;
 import net.ahmod.auctionhouse.job.JobNetwork;
 import net.ahmod.auctionhouse.job.JobReward;
@@ -22,9 +23,9 @@ import java.util.Map;
 /** /jobs screen: job cards on the left, reward milestones of the selected job on the right. */
 public class JobsScreen extends Screen {
 
-    private static final int BG = 0xFF1A1414, PANEL = 0xFF261A1A, PANEL_LIGHT = 0xFF332222;
-    private static final int BORDER = 0xFF5A1E1E, ACCENT = 0xFFC0392B, ACCENT_BRIGHT = 0xFFE74C3C;
-    private static final int TEXT = 0xFFF0E6E6, DIM = 0xFFA89A9A, GREEN = 0xFF4CAF50, BAR_BG = 0xFF140E0E;
+    private final int BG = Theme.background(), PANEL = Theme.panel(), PANEL_LIGHT = Theme.panelLight();
+    private final int BORDER = Theme.border(), ACCENT = Theme.accent(), ACCENT_BRIGHT = Theme.accentBright();
+    private final int TEXT = Theme.text(), DIM = Theme.textDim(), GREEN = Theme.positive(), BAR_BG = Theme.background();
 
     private static final int CARD_H = 64, CARD_GAP = 6, BTN_W = 78, BTN_H = 18;
 
@@ -61,7 +62,7 @@ public class JobsScreen extends Screen {
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g);
         g.fill(px - 1, py - 1, px + pw + 1, py + ph + 1, BORDER);
-        g.fill(px, py, px + pw, py + ph, BG);
+        Theme.drawPanelBackground(g, px, py, pw, ph, BG);
 
         g.drawString(font, "Métiers", px + 14, py + 14, ACCENT_BRIGHT, false);
         String info = "Métiers actifs : " + ClientJobData.joinedCount() + " / " + ClientJobData.maxJobs;
@@ -94,7 +95,7 @@ public class JobsScreen extends Screen {
             int barX = listX + 10, barY = y + CARD_H - 18, barW = listW - 20, barH = 8;
             g.fill(barX, barY, barX + barW, barY + barH, BAR_BG);
             double ratio = e.level >= e.maxLevel ? 1.0 : (e.xpNeeded <= 0 ? 0 : Math.min(1.0, e.xp / e.xpNeeded));
-            g.fill(barX, barY, barX + (int) (barW * ratio), barY + barH, e.joined ? ACCENT_BRIGHT : 0xFF6B4A4A);
+            g.fill(barX, barY, barX + (int) (barW * ratio), barY + barH, e.joined ? ACCENT_BRIGHT : Theme.textMuted());
             String xpText = e.level >= e.maxLevel ? "MAX" : trim(e.xp) + " / " + trim(e.xpNeeded) + " XP";
             g.drawString(font, xpText, barX, barY - 11, DIM, false);
 
