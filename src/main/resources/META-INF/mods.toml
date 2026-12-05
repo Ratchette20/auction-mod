@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+issueTrackerURL="https://github.com/example/auctionhouse/issues"
+license="MIT"
+
+[[mods]]
+modId="auctionhouse"
+version="${file.jarVersion}"
+displayName="Auction House Economy"
+authors="You"
+description='''
+Adds a player-driven economy with a Maison des Enchères (Auction House) GUI.
+Buy and sell items with other players, open it with /ah.
+'''
+
+[[dependencies.auctionhouse]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.auctionhouse]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
